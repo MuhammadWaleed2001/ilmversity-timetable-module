@@ -1,0 +1,41 @@
+{
+    "name": "@ilmversity/timetable-module",
+    "version": "1.0.0",
+    "description": "Advanced timetable management module with AI scheduling for Ilmversity portal",
+    "main": "index.ts",
+    "types": "index.ts",
+    "scripts": {
+      "build": "echo 'Build script for timetable module'",
+      "test": "echo 'Test script for timetable module'"
+    },
+    "dependencies": {
+      "react": "^19.1.0",
+      "react-router": "^7.6.0",
+      "formik": "2.4.6",
+      "yup": "^1.6.1",
+      "socket.io-client": "^4.8.1",
+      "chart.js": "4.4.9",
+      "react-apexcharts": "1.7.0",
+      "apexcharts": "4.7.0",
+      "react-bootstrap": "2.10.9",
+      "bootstrap": "5.3.5",
+      "react-toastify": "^11.0.5",
+      "moment": "^2.29.3",
+      "lodash": "^4.17.21"
+    },
+    "peerDependencies": {
+      "react": "^19.1.0",
+      "react-dom": "^19.1.0"
+    },
+    "keywords": [
+      "react",
+      "timetable",
+      "scheduling",
+      "ai",
+      "constraints",
+      "ilmversity",
+      "school-management"
+    ],
+    "author": "Ilmversity Team",
+    "license": "MIT"
+  }

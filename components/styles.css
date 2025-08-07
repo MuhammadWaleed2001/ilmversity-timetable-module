@@ -1,0 +1,106 @@
+/* Timetable Grid Styles */
+
+/* Add a pulse animation for pending events */
+@keyframes pulse-border {
+  0% {
+    outline-color: #ffc107;
+    outline-offset: 0px;
+  }
+  50% {
+    outline-color: #ffac00;
+    outline-offset: 2px;
+  }
+  100% {
+    outline-color: #ffc107;
+    outline-offset: 0px;
+  }
+}
+
+.pending-event {
+  animation: pulse-border 1.5s infinite;
+  outline: 2px dashed #ffc107;
+}
+
+/* Empty Cell Hover Style - only show plus sign without background color change */
+.truly-empty-cell:hover::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: #009ef7;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.timetable-event {
+  transition: all 0.2s ease;
+}
+
+/* Delete mode styles */
+.delete-mode .timetable-event {
+  cursor: pointer !important;
+}
+
+.delete-mode .timetable-event:hover {
+  box-shadow: 0px 0px 5px 2px rgba(246, 78, 96, 0.5) !important;
+}
+
+/* Touch-friendly styles */
+@media (hover: none) {
+  .timetable td {
+    touch-action: none; /* Prevents scrolling when touching cells */
+  }
+
+  .delete-mode .timetable-event:active {
+    opacity: 0.8;
+  }
+}
+
+/* Drag and drop styles */
+.draggable-event {
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.draggable-event:hover {
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.draggable-event.dragging {
+  opacity: 0.7;
+  transform: scale(1.05);
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+/* Target cell highlight for drag and drop */
+.droppable-cell.active {
+  background-color: rgba(76, 168, 255, 0.2);
+  border: 2px dashed #4ca8ff !important;
+}
+
+/* Add scrolling animation and styles */
+@keyframes scrolling-highlight {
+  from {
+    box-shadow: 0 0 0 2px rgba(76, 168, 255, 0);
+  }
+  to {
+    box-shadow: 0 0 0 2px rgba(76, 168, 255, 0.5);
+  }
+}
+
+.grid-scrolling {
+  animation: scrolling-highlight 0.5s ease-in-out infinite alternate;
+}
+
+/* Existing CSS */
+.empty-cell-hover:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.truly-empty-cell:hover {
+  background-color: rgba(76, 168, 255, 0.1) !important;
+  cursor: pointer;
+}

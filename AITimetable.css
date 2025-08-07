@@ -1,0 +1,374 @@
+/* AITimetable.css - Styles for the AI Timetable component */
+
+/* Hover effect for the timetable button */
+.timetable-button:hover .no-entry-overlay {
+  opacity: 1 !important;
+}
+
+/* Smooth transitions for selection buttons */
+.btn {
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary,
+.btn-light-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Enhanced styling for selection states */
+.btn-primary {
+  box-shadow: 0 0 10px rgba(50, 100, 150, 0.2);
+}
+
+.btn-light-primary {
+  box-shadow: none;
+}
+
+/* Styling for the edit and delete buttons */
+.btn.timetable-edit-btn,
+button.btn.timetable-edit-btn,
+.level-item-container .btn.timetable-edit-btn {
+  background-color: #e1f0ff !important;
+  color: #009ef7 !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn.timetable-edit-btn i,
+button.btn.timetable-edit-btn i,
+.level-item-container .btn.timetable-edit-btn i,
+.btn.timetable-edit-btn .fas,
+button.btn.timetable-edit-btn .fas,
+.level-item-container .btn.timetable-edit-btn .fas {
+  color: #009ef7 !important;
+}
+
+.btn.timetable-edit-btn:hover,
+.btn.timetable-edit-btn:focus,
+button.btn.timetable-edit-btn:hover,
+button.btn.timetable-edit-btn:focus,
+.level-item-container .btn.timetable-edit-btn:hover,
+.level-item-container .btn.timetable-edit-btn:focus {
+  background-color: #006ae6 !important;
+  color: #ffffff !important;
+}
+
+.btn.timetable-edit-btn:hover i,
+.btn.timetable-edit-btn:focus i,
+button.btn.timetable-edit-btn:hover i,
+button.btn.timetable-edit-btn:focus i,
+.level-item-container .btn.timetable-edit-btn:hover i,
+.level-item-container .btn.timetable-edit-btn:focus i,
+.btn.timetable-edit-btn:hover .fas,
+.btn.timetable-edit-btn:focus .fas,
+button.btn.timetable-edit-btn:hover .fas,
+button.btn.timetable-edit-btn:focus .fas,
+.level-item-container .btn.timetable-edit-btn:hover .fas,
+.level-item-container .btn.timetable-edit-btn:focus .fas {
+  color: #ffffff !important;
+}
+
+.timetable-delete-btn {
+  background-color: #f5f8fa;
+  color: #7e8299;
+  border: none;
+}
+
+.timetable-delete-btn:hover {
+  background-color: #f1416c;
+  color: #ffffff;
+}
+
+/* Retain styling on hover/focus */
+.btn-primary:hover,
+.btn-primary:focus {
+  box-shadow: 0 0 15px rgba(50, 100, 150, 0.3);
+  color: white !important;
+}
+
+.btn-light-primary:hover,
+.btn-light-primary:focus {
+  box-shadow: 0 0 5px rgba(50, 100, 150, 0.1);
+  background-color: var(--bs-primary) !important;
+  color: white !important;
+}
+
+/* Animation for deselection */
+@keyframes deselect-animation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animation for selection */
+@keyframes select-animation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Apply animations on state change */
+.btn-primary {
+  animation: select-animation 0.3s ease-out;
+  background-color: var(--bs-primary) !important; /* Ensure color is always applied */
+  color: white !important; /* Ensure text color is always white */
+}
+
+.btn-light-primary {
+  animation: deselect-animation 0.3s ease-out;
+  background-color: var(
+    --bs-light-primary,
+    #e1f0ff
+  ) !important; /* Ensure color is always applied */
+  color: var(--bs-primary) !important; /* Ensure text color is primary */
+}
+
+.btn-primary::after,
+.btn-light-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.btn:active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+/* Card overlay transitions */
+.overlay {
+  transition: all 0.4s ease !important;
+}
+
+.overlay-block {
+  position: relative;
+}
+
+.overlay-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  pointer-events: auto;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Force animation to reset with new virtual DOM elements */
+[class*='-0'] .btn-primary,
+[class*='-1'] .btn-primary,
+[class*='-2'] .btn-primary,
+[class*='-3'] .btn-primary,
+[class*='-4'] .btn-primary,
+[class*='-5'] .btn-primary,
+[class*='-6'] .btn-primary,
+[class*='-7'] .btn-primary,
+[class*='-8'] .btn-primary,
+[class*='-9'] .btn-primary {
+  animation: select-animation 0.3s ease-out !important;
+  background-color: var(--bs-primary) !important;
+  color: white !important;
+  box-shadow: 0 0 10px rgba(50, 100, 150, 0.2) !important;
+}
+
+[class*='-0'] .btn-light-primary,
+[class*='-1'] .btn-light-primary,
+[class*='-2'] .btn-light-primary,
+[class*='-3'] .btn-light-primary,
+[class*='-4'] .btn-light-primary,
+[class*='-5'] .btn-light-primary,
+[class*='-6'] .btn-light-primary,
+[class*='-7'] .btn-light-primary,
+[class*='-8'] .btn-light-primary,
+[class*='-9'] .btn-light-primary {
+  animation: deselect-animation 0.3s ease-out !important;
+  background-color: var(--bs-light-primary, #e1f0ff) !important;
+  color: var(--bs-primary) !important;
+  box-shadow: none !important;
+}
+
+/* Ensure hover effects for all buttons */
+.btn-light-primary:hover,
+.btn-light-primary:focus,
+[class*='-0'] .btn-light-primary:hover,
+[class*='-1'] .btn-light-primary:hover,
+[class*='-2'] .btn-light-primary:hover,
+[class*='-3'] .btn-light-primary:hover,
+[class*='-4'] .btn-light-primary:hover,
+[class*='-5'] .btn-light-primary:hover,
+[class*='-6'] .btn-light-primary:hover,
+[class*='-7'] .btn-light-primary:hover,
+[class*='-8'] .btn-light-primary:hover,
+[class*='-9'] .btn-light-primary:hover {
+  background-color: var(--bs-primary) !important;
+  color: white !important;
+  box-shadow: 0 0 5px rgba(50, 100, 150, 0.3) !important;
+}
+
+/* Button inside level item container */
+.level-item-container .btn-light-danger {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.level-item-container:hover .btn-light-danger {
+  opacity: 1;
+}
+
+/* Delete confirmation modal styling */
+.swal2-popup.delete-level-modal {
+  border-radius: 0.475rem;
+}
+
+/* Ripple effect for buttons */
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(50, 50);
+    opacity: 0;
+  }
+}
+
+/* Utility classes */
+.d-inline-block {
+  display: inline-block;
+}
+
+/* Button styles */
+.timetable-button {
+  position: relative;
+}
+
+/* No entry overlay styles */
+.no-entry-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.no-entry-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #f64e60;
+  background-color: white;
+  position: relative;
+}
+
+.no-entry-line {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 3px;
+  background-color: #f64e60;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Timetable delete button styles */
+.btn.timetable-delete-btn {
+  background: #ffeef3 !important;
+  color: #d32f2f !important;
+  border: 1px solid #f3f3f3 !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn.timetable-delete-btn .fa-trash {
+  color: #d32f2f !important;
+  transition: color 0.2s !important;
+}
+
+/* Enhanced specificity for delete button hover/focus state */
+.btn.timetable-delete-btn:hover,
+.btn.timetable-delete-btn:focus,
+button.btn.timetable-delete-btn:hover,
+button.btn.timetable-delete-btn:focus,
+.level-item-container .btn.timetable-delete-btn:hover,
+.level-item-container .btn.timetable-delete-btn:focus,
+.duration-item-container .btn.timetable-delete-btn:hover,
+.duration-item-container .btn.timetable-delete-btn:focus {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: #fff !important;
+  box-shadow: 0 0 8px rgba(220, 53, 69, 0.5) !important;
+}
+
+/* Ensure trash icon becomes white on hover/focus */
+.btn.timetable-delete-btn:hover .fa-trash,
+.btn.timetable-delete-btn:focus .fa-trash,
+button.btn.timetable-delete-btn:hover .fa-trash,
+button.btn.timetable-delete-btn:focus .fa-trash,
+.level-item-container .btn.timetable-delete-btn:hover .fa-trash,
+.level-item-container .btn.timetable-delete-btn:focus .fa-trash,
+.duration-item-container .btn.timetable-delete-btn:hover .fa-trash,
+.duration-item-container .btn.timetable-delete-btn:focus .fa-trash {
+  color: #fff !important;
+}
+
+/* Version button specific styling */
+.version-item-container .btn {
+  min-height: 60px;
+}
+
+.version-item-container .badge {
+  font-size: 10px;
+  padding: 4px 8px;
+}
+
+/* Version power button styling - only green when active */
+.version-item-container .btn-success {
+  background-color: #198754 !important;
+  border-color: #198754 !important;
+  color: white !important;
+}
+
+.version-item-container .btn-success:hover,
+.version-item-container .btn-success:focus {
+  background-color: #06532f !important;
+  border-color: #198754 !important;
+  color: white !important;
+}
+
+.version-item-container .btn-light-danger:hover,
+.version-item-container .btn-light-danger:focus {
+  background-color: #f8d7da !important;
+  border-color: #f5c2c7 !important;
+  color: #842029 !important;
+}
